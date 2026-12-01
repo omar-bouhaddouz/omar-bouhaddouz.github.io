@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Bouhaddouz · Demos</title>
+<meta name="description" content="Live concept demos by Omar Bouhaddouz: websites, booking flows and lead pipelines for small businesses.">
+<style>
+  :root { --bg:#f7f8f6; --card:#fff; --ink:#14201b; --muted:#5c6b64; --line:#e3e8e5; --accent:#0f8a5f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1512; --card:#16201b; --ink:#e9f1ec; --muted:#9aaba2; --line:#26332d; --accent:#3ddc97; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:56px 16px 64px; }
+  h1 { font-size:clamp(28px,5vw,40px); line-height:1.15; margin:0 0 10px; }
+  .lead { color:var(--muted); margin:0 0 8px; max-width:620px; }
+  .note { font-size:14px; color:var(--muted); margin:0 0 32px; }
+  a { color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+  .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; text-decoration:none; color:inherit; transition:border-color .15s, transform .15s; }
+  .card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .card h2 { font-size:18px; margin:0 0 6px; }
+  .card p { margin:0 0 12px; color:var(--muted); font-size:15px; }
+  .tag { font-size:12px; font-weight:600; color:var(--accent); }
+  footer { margin-top:40px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Live demos</h1>
+  <p class="lead">Websites, booking flows and lead pipelines for small businesses. Open any demo and click through it like a real visitor.</p>
+  <p class="note">All of these are concept projects: the businesses and data are fictional.</p>
+  <div class="grid">
+    <a class="card" href="leadpilot"><h2>LeadPilot</h2><p>Lead capture form and a CRM pipeline that scores and routes every enquiry.</p><span class="tag">Web app</span></a>
+    <a class="card" href="smart-booking"><h2>Smart Booking (Mova Physio)</h2><p>Online booking for a physio clinic: pick a service, a time and confirm.</p><span class="tag">Booking flow</span></a>
+    <a class="card" href="command-center"><h2>Automation Command Center</h2><p>One dashboard to watch automations, failed runs and retries.</p><span class="tag">Dashboard</span></a>
+    <a class="card" href="redesign"><h2>B2B Website Redesign</h2><p>A freight audit company site rebuilt around one clear message. The old "before" version is linked inside.</p><span class="tag">Website</span></a>
+    <a class="card" href="booking-request"><h2>Direct Booking Request</h2><p>A simple booking request page for a guest house, with dates and guests.</p><span class="tag">Guest houses</span></a>
+  </div>
+  <footer>Omar Bouhaddouz · web designer · <a href="https://contra.com/omar_bouhaddouz_0r0ho6vq">Contra profile</a></footer>
+</main>
+</body>
+</html>

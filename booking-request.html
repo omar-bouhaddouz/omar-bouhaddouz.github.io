@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct Booking Mock-up</title>
+<link rel="icon" href="data:,">
+<style>
+  /* Edit these 6 values per guest house */
+  :root { --brand:#2f5d50; --brand-soft:#e7efe9; --ink:#1d2421; --muted:#5c6b64; --paper:#fbfaf7; --line:#e3e0d8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--paper); }
+  .sans { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding:18px 24px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); }
+  header b { font-size:20px; letter-spacing:.3px; }
+  header a { color:var(--brand); text-decoration:none; font-weight:600; }
+  .hero { padding:64px 24px 40px; max-width:1040px; margin:0 auto; display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center; }
+  @media (max-width:820px) { .hero { grid-template-columns:1fr; padding-top:36px; } }
+  h1 { font-size:46px; line-height:1.08; margin:0 0 14px; font-weight:500; }
+  .lead { font-size:19px; color:var(--muted); line-height:1.5; margin:0 0 22px; }
+  .badges span { display:inline-block; margin:0 8px 8px 0; padding:6px 12px; border-radius:99px; background:var(--brand-soft); color:var(--brand); font-size:13px; }
+  .photo { aspect-ratio:4/3; border-radius:18px; background:linear-gradient(135deg,#c9d8cf,#9fb8ab 55%,#6f8f80); display:flex; align-items:flex-end; padding:16px; color:#fff; font-size:13px; }
+  section { max-width:1040px; margin:0 auto; padding:28px 24px; }
+  h2 { font-size:28px; font-weight:500; margin:0 0 16px; }
+  .rooms { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .room { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .room h3 { margin:0 0 6px; font-weight:500; font-size:20px; }
+  .room p { margin:0 0 10px; color:var(--muted); font-size:14px; line-height:1.45; }
+  .price { font-size:15px; } .price b { font-size:22px; color:var(--brand); }
+  .book { display:grid; grid-template-columns:1fr 1fr; gap:24px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; }
+  @media (max-width:820px) { .book { grid-template-columns:1fr; } }
+  .cal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .cal-head button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; }
+  .cal { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; font-size:14px; }
+  .cal .dow { text-align:center; color:var(--muted); font-size:12px; padding:4px 0; }
+  .cal button { aspect-ratio:1; border:1px solid var(--line); background:#fff; border-radius:8px; cursor:pointer; font:inherit; }
+  .cal button.booked { background:#f1ecec; color:#b9a9a9; text-decoration:line-through; cursor:not-allowed; }
+  .cal button.past { color:#c8c8c8; cursor:not-allowed; }
+  .cal button.sel { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .cal button.range { background:var(--brand-soft); border-color:var(--brand-soft); }
+  .legend { font-size:12px; color:var(--muted); margin-top:8px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input, select, textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:9px; font-size:15px; font-family:inherit; }
+  .summary { margin:14px 0; padding:12px; border-radius:10px; background:var(--brand-soft); font-size:14px; min-height:44px; }
+  .cta { width:100%; padding:13px; border:0; border-radius:10px; background:var(--brand); color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
+  .cta:disabled { opacity:.45; cursor:not-allowed; }
+  .ok { display:none; padding:14px; border-radius:10px; background:#e9f6ee; color:#1f6b45; margin-top:12px; font-size:14px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:30px 16px 40px; }
+  .note { font-size:12px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<header class="sans"><b data-f="name">Your Guest House</b><a href="#book">Check dates</a></header>
+
+<div class="hero">
+  <div>
+    <h1 data-f="headline">Quiet rooms, a proper breakfast, and the coast on your doorstep</h1>
+    <p class="lead sans" data-f="intro">Book direct with us: see free dates, pick your room and send a request in one minute. We reply the same day.</p>
+    <div class="badges sans"><span data-f="b1">Best price when you book direct</span><span data-f="b2">Breakfast included</span><span data-f="b3">Free parking</span></div>
+  </div>
+  <div class="photo sans">Your best photo here</div>
+</div>
+
+<section class="sans">
+  <h2 style="font-family:Georgia,serif">Rooms</h2>
+  <div class="rooms" id="rooms"></div>
+</section>
+
+<section id="book" class="sans">
+  <h2 style="font-family:Georgia,serif">Check dates and request your stay</h2>
+  <div class="book">
+    <div>
+      <div class="cal-head"><button id="prev" aria-label="Previous month">&lsaquo;</button><b id="month"></b><button id="next" aria-label="Next month">&rsaquo;</button></div>
+      <div class="cal" id="cal"></div>
+      <div class="legend">Tap your arrival day, then your departure day. Crossed-out days are already booked.</div>
+    </div>
+    <form id="form">
+      <label>Room</label><select id="room"></select>
+      <label>Guests</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+      <div class="summary" id="summary">Choose your dates on the calendar.</div>
+      <label>Your name</label><input id="name" required>
+      <label>Email</label><input id="email" type="email" required>
+      <label>Message (optional)</label><textarea id="msg" rows="2"></textarea>
+      <button class="cta" id="send" disabled>Send booking request</button>
+      <div class="note">No payment now. We confirm by email within the day.</div>
+      <div class="ok" id="ok">Thank you. Your request has been sent; we will confirm by email today.</div>
+    </form>
+  </div>
+</section>
+
+<footer class="sans">Mock-up made for <span data-f="name">Your Guest House</span>. Prices and dates are examples.</footer>
+
+<script>
+// ---- Edit per guest house ----
+const ROOMS = [
+  { name: 'Double room with sea view', text: 'King-size bed, en-suite shower, kettle and tea tray.', price: 95, max: 2 },
+  { name: 'Twin room', text: 'Two single beds, en-suite bathroom, garden view.', price: 85, max: 2 },
+  { name: 'Family room', text: 'Double bed and two singles, en-suite, space for a cot.', price: 120, max: 4 }
+];
+const MIN_NIGHTS = 2;
+// Example booked nights, relative to today (replace with the real calendar)
+const BOOKED_OFFSETS = [3,4,5,11,12,18,19,20,26,33,34];
+// -------------------------------
+const roomsEl = document.getElementById('rooms'), roomSel = document.getElementById('room');
+ROOMS.forEach((r, i) => {
+  roomsEl.insertAdjacentHTML('beforeend', `<div class="room"><h3>${r.name}</h3><p>${r.text}</p><div class="price"><b>£${r.price}</b> per night, breakfast included</div></div>`);
+  roomSel.insertAdjacentHTML('beforeend', `<option value="${i}">${r.name} (£${r.price})</option>`);
+});
+const today = new Date(); today.setHours(0,0,0,0);
+const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const booked = new Set(BOOKED_OFFSETS.map(o => { const d = new Date(today); d.setDate(d.getDate() + o); return key(d); }));
+let view = new Date(today.getFullYear(), today.getMonth(), 1), start = null, end = null;
+function nightsFree(a, b) { for (let d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (booked.has(key(d))) return false; return true; }
+function draw() {
+  document.getElementById('month').textContent = view.toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+  const cal = document.getElementById('cal'); cal.innerHTML = '';
+  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(d => cal.insertAdjacentHTML('beforeend', `<div class="dow">${d}</div>`));
+  const first = (view.getDay() + 6) % 7; for (let i = 0; i < first; i++) cal.insertAdjacentHTML('beforeend', '<div></div>');
+  const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+  for (let n = 1; n <= days; n++) {
+    const d = new Date(view.getFullYear(), view.getMonth(), n), k = key(d), b = document.createElement('button');
+    b.type = 'button'; b.textContent = n;
+    if (d < today) b.className = 'past', b.disabled = true;
+    else if (booked.has(k) && !(start && !end && d > start)) b.className = 'booked', b.disabled = true;
+    if (start && key(start) === k || end && key(end) === k) b.classList.add('sel');
+    else if (start && end && d > start && d < end) b.classList.add('range');
+    b.onclick = () => pick(d); cal.appendChild(b);
+  }
+  update();
+}
+function pick(d) {
+  if (!start || end) { if (booked.has(key(d))) return; start = d; end = null; }
+  else if (d <= start) { if (booked.has(key(d))) return; start = d; }
+  else if (nightsFree(start, d)) end = d;
+  else { start = booked.has(key(d)) ? null : d; end = null; }
+  draw();
+}
+function update() {
+  const s = document.getElementById('summary'), send = document.getElementById('send'), r = ROOMS[roomSel.value], g = +document.getElementById('guests').value;
+  if (!start) { s.textContent = 'Choose your dates on the calendar.'; send.disabled = true; return; }
+  if (!end) { s.textContent = 'Arrival ' + start.toDateString() + '. Now choose your departure day.'; send.disabled = true; return; }
+  const n = Math.round((end - start) / 864e5);
+  if (n < MIN_NIGHTS) { s.textContent = `Minimum stay is ${MIN_NIGHTS} nights.`; send.disabled = true; return; }
+  if (g > r.max) { s.textContent = `This room sleeps up to ${r.max}. Please choose another room.`; send.disabled = true; return; }
+  s.innerHTML = `<b>${n} nights</b>, ${start.toDateString()} to ${end.toDateString()}<br>${r.name}, ${g} guest${g > 1 ? 's' : ''}: <b>£${n * r.price}</b> total`;
+  send.disabled = false;
+}
+roomSel.onchange = update; document.getElementById('guests').onchange = update;
+document.getElementById('prev').onclick = () => { if (view > new Date(today.getFullYear(), today.getMonth(), 1)) { view.setMonth(view.getMonth() - 1); draw(); } };
+document.getElementById('next').onclick = () => { view.setMonth(view.getMonth() + 1); draw(); };
+document.getElementById('form').onsubmit = e => { e.preventDefault(); document.getElementById('ok').style.display = 'block'; document.getElementById('send').disabled = true; };
+window.__bnb = { pick, booked, today, key };
+draw();
+</script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:2147483647;background:rgba(17,24,39,.92);color:#fff;font:500 12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 11px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.25);max-width:calc(100vw - 24px)">Concept demo by <a href="https://contra.com/omar_bouhaddouz_0r0ho6vq" style="color:#7dd3fc">Omar Bouhaddouz</a> &middot; fictional business and data &middot; <a href="./" style="color:#7dd3fc">all demos</a></div></body>
+</html>
