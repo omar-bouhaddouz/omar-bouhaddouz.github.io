@@ -53,7 +53,7 @@ table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:500;col
 @media (max-width:1000px){.grid,.kpis{grid-template-columns:1fr}.nodes{flex-wrap:wrap;gap:6px}.wire{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>/* mobile fix for published demo */@media (max-width:700px){.grid{grid-template-columns:minmax(0,1fr)!important}.grid>*{min-width:0}.panel{overflow-x:auto}}</style></head>
 <body>
 <div class="top"><div class="brand"><div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#04140d" stroke-width="2.6"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11 16.7 7M7.3 13l9.4 4"/></svg></div>Flowdeck</div><div class="grow"></div><div class="status"><i></i>All workflows running</div></div>
 <div class="wrap">
